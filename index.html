@@ -118,7 +118,7 @@ function reaction(){
  cleanup=()=>clearTimeout(timeout);
 }
 function guess(){
- area.innerHTML='<div><p>I'm thinking of a number from 1 to 100. Can you find it?</p><form id="guessForm"><input id="guessInput" type="number" min="1" max="100" placeholder="Your guess" required><button class="game-btn" type="submit">Guess</button></form><div class="score" id="guessStatus">You have 7 guesses.</div><button class="game-btn" id="guessAgain">New number</button></div>';
+ area.innerHTML='<div><p>I am thinking of a number from 1 to 100. Can you find it?</p><form id="guessForm"><input id="guessInput" type="number" min="1" max="100" placeholder="Your guess" required><button class="game-btn" type="submit">Guess</button></form><div class="score" id="guessStatus">You have 7 guesses.</div><button class="game-btn" id="guessAgain">New number</button></div>';
  let secret,tries;const form=document.querySelector('#guessForm'),input=document.querySelector('#guessInput'),status=document.querySelector('#guessStatus');
  function reset(){secret=Math.floor(Math.random()*100)+1;tries=7;input.disabled=false;form.querySelector('button').disabled=false;status.textContent='You have 7 guesses.';input.value='';input.focus()}
  form.onsubmit=e=>{e.preventDefault();let n=Number(input.value);if(!Number.isInteger(n)||n<1||n>100){status.textContent='Enter a whole number from 1 to 100.';return}tries--;if(n===secret){status.textContent='You got it! 🎉 The number was '+secret+'.';input.disabled=true;form.querySelector('button').disabled=true}else if(tries===0){status.textContent='Out of guesses! The number was '+secret+'.';input.disabled=true;form.querySelector('button').disabled=true}else status.textContent=(n<secret?'Too low!':'Too high!')+' '+tries+' guesses left.';input.select()};
