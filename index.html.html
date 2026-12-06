@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fun.pro — Play something fun</title>
+<style>
+  :root{--bg:#101226;--panel:#1a1e38;--text:#f7f7ff;--muted:#b8bdd8;--pink:#ff5cba;--cyan:#53e5ff;--yellow:#ffe36e;--green:#75f0a7}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(ellipse at top,#27254c 0%,var(--bg) 58%);color:var(--text);min-height:100vh}
+  button{font:inherit;cursor:pointer;border:0}
+  .topbar{display:flex;justify-content:space-between;align-items:center;padding:18px clamp(16px,4vw,48px);gap:14px}
+  .logo{font-size:1.6rem;font-weight:950;letter-spacing:-1px}.logo span{color:var(--cyan)}
+  .pill{background:#292e4d;border:1px solid #3a4168;border-radius:999px;padding:8px 13px;color:var(--muted);font-size:.9rem}
+  main{width:min(1100px,92vw);margin:0 auto 60px}
+  .hero{min-height:390px;display:grid;place-items:center;text-align:center;padding:42px 18px 55px;position:relative;overflow:hidden}
+  .hero:before,.hero:after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;filter:blur(2px);opacity:.2;z-index:-1}
+  .hero:before{background:var(--pink);left:2%;top:20px}.hero:after{background:var(--cyan);right:2%;bottom:15px}
+  .hero h1{font-size:clamp(3.3rem,10vw,7rem);line-height:.95;margin:0 0 18px;letter-spacing:-.07em;font-weight:1000}
+  .hero h1 .dot{color:var(--cyan)}.hero p{color:var(--muted);font-size:clamp(1rem,2.4vw,1.25rem);margin:0 auto 26px;max-width:560px}
+  .primary{background:linear-gradient(100deg,var(--pink),#a678ff);color:white;font-weight:850;padding:15px 29px;border-radius:16px;box-shadow:0 9px 28px #ff5cba35;transition:transform .15s}
+  .primary:hover{transform:translateY(-2px)}.primary:focus-visible,button:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+  .section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:8px 0 18px}
+  h2{font-size:1.65rem;margin:0}.section-head p{color:var(--muted);margin:4px 0 0}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .card{background:linear-gradient(145deg,#222744,#191d35);border:1px solid #343a5d;border-radius:22px;padding:20px;text-align:left;color:var(--text);min-height:190px;transition:transform .18s,border-color .18s;display:flex;flex-direction:column}
+  .card:hover{transform:translateY(-4px);border-color:#7e86c3}
+  .emoji{font-size:2.5rem;margin-bottom:12px}.card h3{font-size:1.2rem;margin:0 0 6px}.card p{color:var(--muted);margin:0 0 18px;line-height:1.45}
+  .card .launch{margin-top:auto;color:var(--cyan);font-weight:800}
+  .note{text-align:center;color:var(--muted);font-size:.9rem;margin:26px 0}
+  .overlay{position:fixed;inset:0;background:#080a17eF;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}
+  .overlay.open{display:flex}
+  .modal{width:min(720px,100%);max-height:92vh;overflow:auto;background:#191d35;border:1px solid #444b75;border-radius:24px;padding:22px;box-shadow:0 24px 80px #0008}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .modal-head h2{font-size:1.45rem}.close{background:#2b3151;color:white;border-radius:10px;padding:8px 12px}
+  .game-area{min-height:260px;display:grid;place-items:center;text-align:center;background:#11152a;border-radius:18px;padding:18px}
+  .game-area p{color:var(--muted)}.game-btn{background:#343b63;color:white;border-radius:12px;padding:11px 16px;font-weight:750;margin:5px}
+  .game-btn.good{background:#238b67}.game-btn.pink{background:#b63b88}
+  .score{font-weight:850;color:var(--yellow);margin:8px}
+  .memory-grid{display:grid;grid-template-columns:repeat(4,minmax(48px,78px));gap:8px;justify-content:center}
+  .memory-tile{width:100%;aspect-ratio:1;border-radius:12px;background:#343b63;color:white;font-size:1.6rem}
+  canvas{max-width:100%;background:#0d1020;border:1px solid #3a4168;border-radius:12px;touch-action:none}
+  input{font:inherit;background:#0e1225;color:white;border:1px solid #4b527c;border-radius:10px;padding:10px;width:100%;max-width:220px}
+  .tiny{font-size:.88rem;color:var(--muted)}
+  @media(max-width:520px){.hero{min-height:340px}.section-head{align-items:start;flex-direction:column}.modal{padding:15px}}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="logo">fun<span>.</span>pro</div><div class="pill">🎮 Tiny games. Big fun.</div></header>
+<main>
+  <section class="hero" id="home">
+    <div>
+      <h1>fun<span class="dot">.</span>pro</h1>
+      <p>Your mini arcade for quick games, brain breaks, and friendly high scores.</p>
+      <button class="primary" id="playNow">▶ Play Now</button>
+    </div>
+  </section>
+  <section id="games">
+    <div class="section-head"><div><h2>Pick your game</h2><p>Choose a game and jump right in.</p></div><div class="pill">✨ 5 games</div></div>
+    <div class="grid">
+      <button class="card" data-game="snake"><div class="emoji">🐍</div><h3>Snake Dash</h3><p>Eat the dots, grow longer, and avoid your tail.</p><span class="launch">Play game →</span></button>
+      <button class="card" data-game="click"><div class="emoji">🎯</div><h3>Click Blitz</h3><p>How many targets can you hit in 15 seconds?</p><span class="launch">Play game →</span></button>
+      <button class="card" data-game="memory"><div class="emoji">🧠</div><h3>Memory Match</h3><p>Flip cards and find all the matching pairs.</p><span class="launch">Play game →</span></button>
+      <button class="card" data-game="reaction"><div class="emoji">⚡</div><h3>Reaction Rush</h3><p>Wait for green, then tap as fast as you can.</p><span class="launch">Play game →</span></button>
+      <button class="card" data-game="guess"><div class="emoji">🔢</div><h3>Number Ninja</h3><p>Guess the secret number with helpful clues.</p><span class="launch">Play game →</span></button>
+    </div>
+  </section>
+  <p class="note">Made for quick, friendly fun. Remember to follow your school’s device rules.</p>
+</main>
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="gameTitle">
+  <section class="modal"><div class="modal-head"><h2 id="gameTitle">Game</h2><button class="close" id="closeGame" aria-label="Close game">✕</button></div><div class="game-area" id="gameArea"></div></section>
+</div>
+<script>
+const overlay=document.querySelector('#overlay'), area=document.querySelector('#gameArea'), title=document.querySelector('#gameTitle');
+let cleanup=()=>{};
+const names={snake:'🐍 Snake Dash',click:'🎯 Click Blitz',memory:'🧠 Memory Match',reaction:'⚡ Reaction Rush',guess:'🔢 Number Ninja'};
+function openGame(id){cleanup();title.textContent=names[id];area.innerHTML='';overlay.classList.add('open');({snake,click,memory,reaction,guess}[id])();}
+function closeGame(){cleanup();overlay.classList.remove('open');area.innerHTML='';}
+document.querySelectorAll('[data-game]').forEach(b=>b.addEventListener('click',()=>openGame(b.dataset.game)));
+document.querySelector('#closeGame').addEventListener('click',closeGame);
+overlay.addEventListener('click',e=>{if(e.target===overlay)closeGame()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGame()});
+document.querySelector('#playNow').addEventListener('click',()=>document.querySelector('#games').scrollIntoView({behavior:'smooth'}));
+function snake(){
+ area.innerHTML='<div><p>Use arrow keys or WASD. Eat the yellow dots!</p><canvas width="400" height="320" id="snakeCanvas"></canvas><div class="score" id="snakeScore">Score: 0</div><button class="game-btn" id="snakeStart">Start / Restart</button><p class="tiny">On touchscreens, use the arrow buttons below.</p><div><button class="game-btn" data-dir="up">⬆</button><br><button class="game-btn" data-dir="left">⬅</button><button class="game-btn" data-dir="down">⬇</button><button class="game-btn" data-dir="right">➡</button></div></div>';
+ const c=document.querySelector('#snakeCanvas'),ctx=c.getContext('2d'),scoreEl=document.querySelector('#snakeScore');let timer=null,snakeBody,dir,food,score,dead;
+ function reset(){clearInterval(timer);snakeBody=[{x:10,y:8},{x:9,y:8},{x:8,y:8}];dir={x:1,y:0};score=0;dead=false;place();draw();scoreEl.textContent='Score: 0';timer=setInterval(tick,125)}
+ function place(){food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*16)}}
+ function tick(){if(dead)return;let h={x:snakeBody[0].x+dir.x,y:snakeBody[0].y+dir.y};if(h.x<0||h.x>=20||h.y<0||h.y>=16||snakeBody.some(p=>p.x===h.x&&p.y===h.y)){dead=true;clearInterval(timer);draw();ctx.fillStyle='white';ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.fillText('Game over! Score: '+score,200,160);return}snakeBody.unshift(h);if(h.x===food.x&&h.y===food.y){score++;scoreEl.textContent='Score: '+score;place()}else snakeBody.pop();draw()}
+ function draw(){ctx.fillStyle='#0d1020';ctx.fillRect(0,0,400,320);ctx.fillStyle='#ffe36e';ctx.fillRect(food.x*20+3,food.y*20+3,14,14);snakeBody.forEach((p,i)=>{ctx.fillStyle=i?'#53e5ff':'#75f0a7';ctx.fillRect(p.x*20+2,p.y*20+2,16,16)})}
+ function set(d){if(d.x!==-dir.x||d.y!==-dir.y)dir=d}
+ const key=e=>{const map={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};if(map[e.key]){e.preventDefault();document.querySelector('[data-dir="'+map[e.key]+'"]')?.click()}};
+ const directions={up:{x:0,y:-1},down:{x:0,y:1},left:{x:-1,y:0},right:{x:1,y:0}};
+ document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>set(directions[b.dataset.dir]));
+ document.querySelector('#snakeStart').onclick=reset;document.addEventListener('keydown',key);cleanup=()=>{clearInterval(timer);document.removeEventListener('keydown',key)};reset();
+}
+function click(){
+ area.innerHTML='<div><p>Hit as many targets as you can in 15 seconds.</p><div class="score" id="clickScore">Score: 0 · Time: 15</div><button class="game-btn pink" id="target" style="width:150px;height:115px;font-size:2rem">🎯</button><p><button class="game-btn" id="clickStart">Start</button></p></div>';
+ let score=0,time=15,run=false,interval;const target=document.querySelector('#target'),scoreEl=document.querySelector('#clickScore');
+ function end(){run=false;clearInterval(interval);target.disabled=true;target.textContent='🏁';scoreEl.textContent='Time! Final score: '+score}
+ document.querySelector('#clickStart').onclick=()=>{clearInterval(interval);score=0;time=15;run=true;target.disabled=false;target.textContent='🎯';scoreEl.textContent='Score: 0 · Time: 15';interval=setInterval(()=>{time--;scoreEl.textContent='Score: '+score+' · Time: '+time;if(time<=0)end()},1000)};
+ target.onclick=()=>{if(!run)return;score++;scoreEl.textContent='Score: '+score+' · Time: '+time;target.style.transform='scale(.92)';setTimeout(()=>target.style.transform='',80)};
+ cleanup=()=>clearInterval(interval);
+}
+function memory(){
+ area.innerHTML='<div><p>Find all 6 matching pairs. Fewer flips = better!</p><div class="score" id="memStatus">Moves: 0</div><div class="memory-grid" id="memGrid"></div><button class="game-btn" id="memAgain">Shuffle / Restart</button></div>';
+ const emojis=['🍕','🚀','🐸','🌈','🍩','🦖'];let cards=[],open=[],matched=[],moves=0,locked=false;
+ const grid=document.querySelector('#memGrid'),status=document.querySelector('#memStatus');
+ function setup(){cards=[...emojis,...emojis].sort(()=>Math.random()-.5);open=[];matched=[];moves=0;locked=false;status.textContent='Moves: 0';grid.innerHTML='';cards.forEach((emoji,i)=>{let b=document.createElement('button');b.className='memory-tile';b.textContent='?';b.setAttribute('aria-label','Hidden card');b.onclick=()=>flip(i,b);grid.appendChild(b)})}
+ function flip(i,b){if(locked||matched.includes(i)||open.some(x=>x.i===i))return;b.textContent=cards[i];open.push({i,b});if(open.length===2){moves++;status.textContent='Moves: '+moves;locked=true;if(cards[open[0].i]===cards[open[1].i]){matched.push(open[0].i,open[1].i);open=[];locked=false;if(matched.length===cards.length)status.textContent='You matched them all in '+moves+' moves! 🎉'}else setTimeout(()=>{open.forEach(x=>x.b.textContent='?');open=[];locked=false},700)}}
+ document.querySelector('#memAgain').onclick=setup;setup();cleanup=()=>{};
+}
+function reaction(){
+ area.innerHTML='<div><p>Press start, wait for the panel to turn green, then click it.</p><div id="reactBox" style="width:min(420px,75vw);height:180px;border-radius:18px;background:#343b63;display:grid;place-items:center;font-size:1.3rem;font-weight:850">Ready?</div><div class="score" id="reactResult">Best time: —</div><button class="game-btn" id="reactStart">Start</button></div>';
+ const box=document.querySelector('#reactBox'),result=document.querySelector('#reactResult'),start=document.querySelector('#reactStart');let state='idle',timeout,began,best=null;
+ start.onclick=()=>{clearTimeout(timeout);state='wait';box.style.background='#a14a5d';box.textContent='Wait for green…';result.textContent='';timeout=setTimeout(()=>{state='go';began=performance.now();box.style.background='#238b67';box.textContent='CLICK!'},1000+Math.random()*3000)};
+ box.onclick=()=>{if(state==='wait'){clearTimeout(timeout);state='idle';box.style.background='#343b63';box.textContent='Too soon!';result.textContent='Wait until it turns green.'}else if(state==='go'){let ms=Math.round(performance.now()-began);best=best===null?ms:Math.min(best,ms);state='idle';box.style.background='#343b63';box.textContent=ms+' ms!';result.textContent='Your time: '+ms+' ms · Best: '+best+' ms'}};
+ cleanup=()=>clearTimeout(timeout);
+}
+function guess(){
+ area.innerHTML='<div><p>I'm thinking of a number from 1 to 100. Can you find it?</p><form id="guessForm"><input id="guessInput" type="number" min="1" max="100" placeholder="Your guess" required><button class="game-btn" type="submit">Guess</button></form><div class="score" id="guessStatus">You have 7 guesses.</div><button class="game-btn" id="guessAgain">New number</button></div>';
+ let secret,tries;const form=document.querySelector('#guessForm'),input=document.querySelector('#guessInput'),status=document.querySelector('#guessStatus');
+ function reset(){secret=Math.floor(Math.random()*100)+1;tries=7;input.disabled=false;form.querySelector('button').disabled=false;status.textContent='You have 7 guesses.';input.value='';input.focus()}
+ form.onsubmit=e=>{e.preventDefault();let n=Number(input.value);if(!Number.isInteger(n)||n<1||n>100){status.textContent='Enter a whole number from 1 to 100.';return}tries--;if(n===secret){status.textContent='You got it! 🎉 The number was '+secret+'.';input.disabled=true;form.querySelector('button').disabled=true}else if(tries===0){status.textContent='Out of guesses! The number was '+secret+'.';input.disabled=true;form.querySelector('button').disabled=true}else status.textContent=(n<secret?'Too low!':'Too high!')+' '+tries+' guesses left.';input.select()};
+ document.querySelector('#guessAgain').onclick=reset;reset();cleanup=()=>{};
+}
+</script>
+</body>
+</html>
